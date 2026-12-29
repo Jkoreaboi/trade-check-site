@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중국 거래 확인 서비스 웹사이트 시안</title>
+<meta name="claude:search" content="한국과 중국 사이 금속 스크랩 거래에서 상대 회사, 서류, 선적 물건을 대신 확인해 주는 회사의 홈페이지 시안입니다. 홈, 회사소개, 서비스, 인사이트, 문의 다섯 화면을 메뉴로 오가며 볼 수 있고, 첫 화면에는 컨테이너 야적장 그림과 확인 보고서 예시가 있고, 상단에서 한국어와 중국어를 바꿔 볼 수 있습니다. 남색과 주황색을 쓴 기업 홈페이지 형식이며 회사명, 요금, 연락처는 확정 전 자리 표시입니다. 검수 회사 웹사이트, 기업 사이트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<style>
+/* 설계: 검수·무역 서비스 회사의 기업 홈페이지. 항만의 남색 바탕, 컨테이너 주황 한 가지 강조, 흰 본문. 메뉴로 오가는 다섯 화면. */
+:root {
+  color-scheme: light;
+  --navy: #0B2239;
+  --navy-2: #12314F;
+  --ink: #101A24;
+  --muted: #5E6B78;
+  --bg: #FFFFFF;
+  --soft: #F3F6F9;
+  --line: #DDE3EA;
+  --accent: #E4572E;
+  --ok: #1E8E5A; --hold: #B07D12; --warn: #C8361E;
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+
+/* 시안 띠 */
+.draft { background: #FFF4D6; font-size: 13px; color: #5C4A12; padding: 6px 0; }
+.draft .wrap { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.names { display: flex; gap: 5px; flex-wrap: wrap; margin-left: auto; }
+.names button { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 99px; border: 1px solid #E2CD8A; background: #fff; color: var(--ink); cursor: pointer; }
+.names button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* 상단 */
+.util { background: var(--navy); color: #B8C6D4; font-size: 13px; }
+.util .wrap { display: flex; justify-content: flex-end; gap: 22px; height: 36px; align-items: center; }
+.util b { color: #fff; font-weight: 600; }
+header.nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.nav .wrap { display: flex; align-items: center; height: 76px; gap: 36px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: var(--navy); }
+.brand small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); margin-top: -3px; }
+.logo { width: 38px; height: 38px; flex: none; }
+.nav nav { display: flex; gap: 6px; margin-left: auto; }
+.nav .wrap > .langs { margin-left: -12px; }
+.nav nav a { text-decoration: none; font-weight: 600; font-size: 15.5px; padding: 26px 14px; color: var(--ink); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.nav nav a:hover { color: var(--accent); }
+.nav nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--navy); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font: inherit; font-weight: 700; font-size: 15px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: #fff; border: 1px solid var(--accent); cursor: pointer; transition: background .15s; }
+.btn:hover { background: #C9461F; border-color: #C9461F; }
+.btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+.btn.line:hover { background: #fff; color: var(--navy); border-color: #fff; }
+.btn.navy { background: var(--navy); border-color: var(--navy); }
+.btn.navy:hover { background: var(--navy-2); }
+.arrow::after { content: "→"; font-weight: 500; }
+
+.langs { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; flex: none; }
+.langs button { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 11px; border: 0; background: #fff; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+:root[lang="zh-CN"] body { word-break: normal; font-family: "Pretendard Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+:root[lang="zh-CN"] .zh { display: none; }
+:root[lang="zh-CN"] h1, :root[lang="zh-CN"] h2, :root[lang="zh-CN"] h3 { letter-spacing: 0; }
+/* 다듬기: 둥근 모서리, 아이콘, 새 구역 */
+.card, .step, .post, .vow, .role, .quote, .side { border-radius: 16px; }
+.banner { border-radius: 24px; }
+.head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+i[data-lucide], svg.lucide { width: 1.15em; height: 1.15em; stroke-width: 1.9; vertical-align: -0.18em; flex: none; }
+.pill { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 99px; background: rgba(255,255,255,.08); box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset; color: #fff; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 0 4px rgba(61,220,151,.22); }
+.hero .wrap::before { content: ""; position: absolute; left: -120px; top: -80px; width: 560px; height: 560px; background: radial-gradient(closest-side, rgba(228,87,46,.28), transparent); pointer-events: none; z-index: -1; }
+.hero .report { border-radius: 18px; transform: rotate(1.4deg); position: relative; }
+.float { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 12px; box-shadow: 0 16px 32px -14px rgba(0,0,0,.5); }
+.float.a { left: -34px; bottom: 46px; transform: rotate(-3deg); } .float.a svg { color: var(--ok); }
+.float.b { right: -18px; top: -20px; transform: rotate(2deg); background: var(--accent); color: #fff; }
+.strip b { display: flex; align-items: center; gap: 9px; } .strip b svg { color: #FF8A5C; }
+.ticker { border-bottom: 1px solid var(--line); background: #fff; }
+.ticker .wrap { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.ticker .t { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 6px; }
+.ticker span.g { font-size: 13.5px; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); }
+.aud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.aud > div { border-radius: 24px; padding: 36px; position: relative; overflow: hidden; }
+.aud .ko { background: linear-gradient(160deg, #F3F6F9, #E6ECF2); }
+.aud .cn { background: linear-gradient(160deg, #0B2239, #17406A); color: #fff; }
+.aud .big { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: var(--navy); color: #fff; margin-bottom: 20px; }
+.aud .cn .big { background: var(--accent); }
+.aud .big svg { width: 26px; height: 26px; }
+.aud .who { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+.aud .cn .who { color: #FF8A5C; }
+.aud h3 { font-size: 1.5rem; margin: 6px 0 16px; letter-spacing: -0.04em; }
+.aud ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; }
+.aud li { display: flex; gap: 10px; align-items: flex-start; }
+.aud li svg { color: var(--ok); margin-top: 4px; } .aud .cn li svg { color: #3DDC97; }
+.aud .cn li { color: #D5E0EA; }
+.pillar .pi { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--navy); margin-bottom: 14px; }
+.pillar .pi svg { width: 22px; height: 22px; }
+.risks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.risk { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+.risk svg { width: 24px; height: 24px; color: var(--warn); margin-bottom: 12px; }
+.risk h3 { font-size: 1.05rem; margin-bottom: 4px; } .risk p { font-size: 14.5px; color: var(--muted); }
+.sub { font-size: 1.15rem; font-weight: 700; margin-top: 48px; letter-spacing: -0.02em; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; }
+.flow::before { content: ""; position: absolute; left: 24px; right: 24px; top: 23px; height: 2px; background: var(--line); }
+.stage { padding: 0 18px 0 0; position: relative; }
+.stage .dot { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; position: relative; margin-bottom: 16px; box-shadow: 0 0 0 6px #fff; }
+.stage .dot svg { width: 22px; height: 22px; }
+.stage h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.stage dl { margin: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.stage dt { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.stage dd { margin: 0; }
+.stage dd.do { font-weight: 700; color: var(--accent); }
+.check { background: var(--navy); color: #fff; }
+.check .head p { color: #B8C6D4; }
+.twelve { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; overflow: hidden; counter-reset: c; }
+.twelve div { counter-increment: c; background: var(--navy); padding: 20px 20px 22px; font-weight: 600; font-size: 15.5px; display: grid; gap: 6px; transition: background .15s; }
+.twelve div:hover { background: var(--navy-2); }
+.twelve div::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: #FF8A5C; font-weight: 600; }
+.step { padding-top: 22px; } .step .si { position: absolute; right: 20px; top: 20px; color: #B5BFCA; } .step .si svg { width: 22px; height: 22px; }
+.vow h3 { display: flex; align-items: center; gap: 9px; } .vow h3 svg { color: var(--accent); }
+.side dt svg { color: var(--navy); }
+@media (max-width: 980px) {
+  .aud, .risks { grid-template-columns: minmax(0, 1fr); } .aud > div { padding: 26px; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 24px; } .flow::before { left: 23px; right: auto; top: 24px; bottom: 24px; width: 2px; height: auto; }
+  .stage { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 0; } .stage .dot { margin: 0; }
+  .twelve { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .report { transform: none; } .float { display: none; }
+}
+/* 화면 전환 */
+.view { display: none; } .view.on { display: block; }
+
+/* 홈: 첫 화면 */
+.hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.hero svg.yard { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,34,57,.97) 0%, rgba(11,34,57,.72) 45%, rgba(11,34,57,.08) 100%); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; padding-top: 84px; padding-bottom: 92px; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.22; letter-spacing: -0.04em; margin: 16px 0 20px; }
+.hero h1 em { font-style: normal; color: #FF8A5C; }
+.hero p.lede { font-size: 1.12rem; color: #C9D5E0; max-width: 30em; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.report { background: #fff; color: var(--ink); border-radius: 10px; padding: 22px 22px 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+.report .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); }
+.report .top b { font-size: 1.05rem; letter-spacing: -0.02em; }
+.tagx { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--soft); color: var(--muted); letter-spacing: 0.06em; }
+.report dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 12px 0 4px; font-size: 13.5px; }
+.report dt { color: var(--muted); } .report dd { margin: 0; font-weight: 600; }
+.report ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.report li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.st { flex: none; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 4px; white-space: nowrap; }
+.st.ok { background: #E3F4EB; color: var(--ok); } .st.hold { background: #FBF1D9; color: var(--hold); } .st.warn { background: #FBE4DF; color: var(--warn); }
+.report .foot { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* 핵심 사실 띠 */
+.strip { background: var(--navy-2); color: #fff; }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.strip .wrap > div { padding: 24px 22px; border-left: 1px solid rgba(255,255,255,.12); }
+.strip .wrap > div:first-child { border-left: 0; padding-left: 0; }
+.strip b { display: block; font-size: 1.2rem; letter-spacing: -0.02em; }
+.strip span { font-size: 14px; color: #B8C6D4; }
+
+/* 구역 공통 */
+section.block { padding: 92px 0; }
+section.block.soft { background: var(--soft); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; flex-wrap: wrap; }
+.head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-top: 8px; letter-spacing: -0.04em; }
+.head p { color: var(--muted); max-width: 32em; }
+.more { font-weight: 700; font-size: 15px; text-decoration: none; color: var(--navy); white-space: nowrap; }
+.more:hover { color: var(--accent); }
+
+/* 서비스 카드 */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+a.card:hover { border-color: var(--navy); box-shadow: 0 14px 28px -18px rgba(11,34,57,.4); transform: translateY(-2px); }
+.ico { width: 46px; height: 46px; border-radius: 8px; background: var(--navy); display: grid; place-items: center; margin-bottom: 6px; }
+.ico svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 1.18rem; }
+.card p { font-size: 14.5px; color: var(--muted); }
+.card .zh { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.card .go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--navy); }
+
+/* 세 기둥 */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--navy); }
+.pillar { padding: 28px 28px 0 0; }
+.pillar + .pillar { padding-left: 28px; border-left: 1px solid var(--line); }
+.pillar .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+.pillar h3 { font-size: 1.25rem; margin: 8px 0 8px; }
+.pillar p { color: var(--muted); font-size: 15.5px; }
+
+/* 진행 */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+.step { counter-increment: s; background: #fff; border-radius: 10px; padding: 24px 22px; border: 1px solid var(--line); position: relative; }
+.step::before { content: "STEP " counter(s); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); }
+.step h3 { font-size: 1.12rem; margin: 6px 0 6px; }
+.step p { font-size: 14.5px; color: var(--muted); }
+
+/* 신고제 배너 */
+.banner { background: var(--navy); color: #fff; border-radius: 12px; padding: 40px 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.banner h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 8px 0 10px; }
+.banner p { color: #C9D5E0; font-size: 15.5px; }
+.banner .btn { margin-top: 20px; }
+.facts { display: grid; gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; overflow: hidden; }
+.facts div { background: var(--navy); padding: 16px 20px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline; }
+.facts span { font-size: 13px; color: #9FB1C2; } .facts b { font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+
+/* 글 카드 */
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.post { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; text-decoration: none; }
+a.post:hover h3 { color: var(--accent); }
+.thumb { height: 132px; background: var(--navy-2); position: relative; overflow: hidden; }
+.thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post .body { padding: 20px 22px 22px; display: grid; gap: 8px; }
+.post .cat { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.post h3 { font-size: 1.1rem; line-height: 1.45; }
+.post p { font-size: 14.5px; color: var(--muted); }
+.post time { font-size: 13px; color: var(--muted); }
+
+/* 문의 띠 */
+.cta-band { background: var(--accent); color: #fff; }
+.cta-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 44px; padding-bottom: 44px; flex-wrap: wrap; }
+.cta-band h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.cta-band p { color: #FFE2D6; margin-top: 4px; }
+.cta-band .btn { background: #fff; color: var(--accent); border-color: #fff; }
+.cta-band .btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* 안쪽 화면 머리 */
+.page-head { background: var(--navy); color: #fff; padding: 56px 0 52px; }
+.page-head .crumb { font-size: 13.5px; color: #9FB1C2; }
+.page-head h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin: 8px 0 8px; letter-spacing: -0.04em; }
+.page-head p { color: #C9D5E0; max-width: 36em; }
+
+/* 회사소개 */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: start; }
+.two h2 { font-size: 1.7rem; margin-top: 8px; letter-spacing: -0.04em; }
+.two p + p { margin-top: 14px; }
+.lead { font-size: 1.14rem; }
+table.info { width: 100%; border-collapse: collapse; border-top: 2px solid var(--navy); font-size: 15.5px; }
+table.info th, table.info td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.info th { width: 130px; background: var(--soft); font-weight: 600; }
+.tbd { color: var(--muted); border-bottom: 1px dashed #B5BFCA; }
+.vows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.vow { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 22px 24px; }
+.vow h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.vow p { font-size: 15px; color: var(--muted); }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.role { border: 1px solid var(--line); border-radius: 10px; padding: 26px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; }
+.role .av { width: 56px; height: 56px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-weight: 800; color: var(--navy); }
+.role h3 { font-size: 1.12rem; } .role span { font-size: 13.5px; color: var(--accent); font-weight: 600; }
+.role p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+/* 서비스 상세 */
+.svc { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 36px; padding: 36px 0; border-top: 1px solid var(--line); align-items: start; }
+.svc:first-of-type { border-top: 2px solid var(--navy); }
+.svc h3 { font-size: 1.4rem; letter-spacing: -0.035em; }
+.svc .zh { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+.svc p { color: #33404D; }
+.svc ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.svc li { padding-left: 20px; position: relative; }
+.svc li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 5px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
+.quote { background: var(--soft); border-radius: 10px; padding: 20px 22px; font-size: 14.5px; }
+.quote dl { margin: 0; display: grid; gap: 10px; }
+.quote dt { font-size: 12.5px; color: var(--muted); } .quote dd { margin: 0; font-weight: 600; }
+.quote dd.price { font-size: 1.3rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.fine { margin-top: 20px; font-size: 14px; color: var(--muted); }
+.qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
+.qa h3 { font-size: 1.08rem; margin-bottom: 6px; } .qa h3::before { content: "Q. "; color: var(--accent); }
+.qa p { color: var(--muted); font-size: 15.5px; }
+
+/* 인사이트 글 */
+.article { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }
+.article:first-of-type { border-top: 2px solid var(--navy); }
+.article .meta { font-size: 14px; color: var(--muted); display: grid; gap: 4px; align-content: start; }
+.article .meta b { color: var(--accent); font-size: 13px; }
+.article h2 { font-size: 1.5rem; letter-spacing: -0.04em; margin-bottom: 12px; }
+.article p { max-width: 42em; color: #33404D; } .article p + p { margin-top: 12px; }
+.article ol, .article ul.pts { max-width: 42em; margin: 12px 0 0; padding-left: 22px; color: #33404D; display: grid; gap: 6px; }
+.article .srcs { font-size: 13.5px; color: var(--muted); margin-top: 16px; }
+
+/* 문의 */
+.contact { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+form.ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.f { display: grid; gap: 6px; } .f.full { grid-column: 1 / -1; }
+.f label { font-size: 14px; font-weight: 600; }
+.f input, .f select, .f textarea { font: inherit; font-size: 15.5px; padding: 11px 13px; border: 1px solid #C4CDD6; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+.f textarea { min-height: 130px; resize: vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.form-foot { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.form-foot .msg { font-size: 14px; color: var(--muted); }
+.side { background: var(--soft); border-radius: 10px; padding: 28px; }
+.side h3 { font-size: 1.1rem; margin-bottom: 14px; }
+.side dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 12px 14px; font-size: 15px; }
+.side dt { color: var(--muted); } .side dd { margin: 0; font-weight: 600; }
+.side .tip { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+
+/* 하단 */
+footer.site { background: #071828; color: #9FB1C2; font-size: 14px; padding: 56px 0 32px; }
+.fgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.fgrid h4 { color: #fff; font-size: 14.5px; margin-bottom: 12px; }
+.fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fgrid a { text-decoration: none; } .fgrid a:hover { color: #fff; }
+.fbrand { color: #fff; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; margin-bottom: 10px; }
+.legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } }
+@media (max-width: 980px) {
+  .util { display: none; }
+  .nav .wrap { height: auto; flex-wrap: wrap; gap: 0 16px; padding-top: 12px; }
+  .nav nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+  .nav nav a { padding: 12px 12px; white-space: nowrap; }
+  .nav .wrap > .langs { margin-left: auto; } .nav .btn { padding: 9px 16px; }
+  .hero .wrap, .banner, .two, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { padding-top: 52px; padding-bottom: 60px; }
+  .hero::after { background: rgba(11,34,57,.9); }
+  .strip .wrap, .cards, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip .wrap > div { border-left: 0; padding: 18px 0; }
+  .pillars, .posts, .vows, .roles, .qa { grid-template-columns: minmax(0, 1fr); }
+  .pillar, .pillar + .pillar { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .svc, .article { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .banner { padding: 30px 24px; }
+  section.block { padding: 64px 0; }
+  .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 18px; }
+  .cards, .steps, .strip .wrap, form.ask, .fgrid { grid-template-columns: minmax(0, 1fr); }
+  .names { margin-left: 0; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+</head>
+<body>
+
+<div class="draft"><div class="wrap">
+  <span><b>시안</b> · 회사명, 요금, 연락처는 확정 전입니다. 이름 넣어 보기:</span>
+  <div class="names" role="group" aria-label="회사 이름 후보 넣어 보기">
+    <button type="button" data-name="회사명" aria-pressed="true">미정</button>
+    <button type="button" data-name="바로봄" aria-pressed="false">바로봄</button>
+    <button type="button" data-name="맞봄" aria-pressed="false">맞봄</button>
+    <button type="button" data-name="대조" aria-pressed="false">대조</button>
+    <button type="button" data-name="두눈" aria-pressed="false">두눈</button>
+    <button type="button" data-name="선적전" aria-pressed="false">선적전</button>
+    <button type="button" data-name="한중확인" aria-pressed="false">한중확인</button>
+  </div>
+</div></div>
+
+<div class="util"><div class="wrap"><span>평일 09:00 ~ 18:00 (한국 시간)</span><span>상담 <b>000-0000-0000</b></span></div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#home">
+    <svg class="logo" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="7" fill="#0B2239"/><rect x="7" y="9" width="24" height="6" rx="1" fill="#E4572E"/><rect x="7" y="17" width="24" height="6" rx="1" fill="#fff" opacity=".9"/><rect x="7" y="25" width="14" height="6" rx="1" fill="#fff" opacity=".55"/><path d="M23.5 28.2l2.4 2.4 4.6-5" stroke="#E4572E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><span data-brand>회사명</span><small>KOREA · CHINA TRADE VERIFICATION</small></span>
+  </a>
+  <nav aria-label="주요 메뉴">
+    <a href="#about" data-nav="about">회사소개</a>
+    <a href="#services" data-nav="services">서비스</a>
+    <a href="#insights" data-nav="insights">인사이트</a>
+    <a href="#contact" data-nav="contact">문의</a>
+  </nav>
+  <div class="langs" role="group" aria-label="언어 / 语言"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
+  <a class="btn" href="#contact">견적 문의</a>
+</div></header>
+
+<main>
+<!-- ───────── 홈 ───────── -->
+<div class="view on" data-view="home">
+  <div class="hero">
+    <svg class="yard" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><pattern id="rib" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="none"/><rect x="0" width="2" height="10" fill="#000" opacity=".16"/></pattern></defs>
+      <rect width="1440" height="620" fill="#12314F"/>
+      <rect y="470" width="1440" height="150" fill="#0A1C2E"/>
+      <g id="stack"></g>
+      <g stroke="#27496B" stroke-width="10" fill="none"><path d="M880 470V60h470v410M880 110h470M960 60V20h310v40"/><path d="M1100 110v120" stroke-width="4"/></g>
+      <rect x="1050" y="230" width="100" height="44" fill="#E4572E"/><rect x="1050" y="230" width="100" height="44" fill="url(#rib)"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <span class="pill">한국 ⇄ 중국 금속 스크랩 거래 확인</span>
+        <h1>보내기 전에,<br>상대와 서류와 물건을<br><em>대신 확인</em>합니다</h1>
+        <p class="lede">중국어로 직접 묻고, 선적 현장에서 직접 봅니다. 확인한 사실만 한국어와 중국어 보고서로 드립니다.</p>
+        <div class="cta"><a class="btn" href="#contact">견적 문의</a><a class="btn line arrow" href="#services">서비스 보기</a></div>
+      </div>
+      <article class="report" aria-label="확인 보고서 예시">
+        <span class="float b"><i data-lucide="file-search"></i>12개 항목 대조</span>
+        <span class="float a"><i data-lucide="circle-check"></i>근거 화면 첨부</span>
+        <div class="top"><b>거래처 확인 보고서</b><span class="tagx">예시</span></div>
+        <dl><dt>대상</dt><dd lang="zh">佛山 ○○金属有限公司</dd><dt>의뢰</dt><dd>알루미늄 스크랩 수출 전 상대 확인</dd></dl>
+        <ul>
+          <li><span>영업집조와 통일사회신용코드 18자리 대조</span><span class="st ok">일치</span></li>
+          <li><span>법정대표자, 등록자본, 설립일</span><span class="st ok">확인</span></li>
+          <li><span>경영범위에 재생금속 가공 포함</span><span class="st ok">확인</span></li>
+          <li><span>실제 수입 주체와 통관 이력</span><span class="st hold">답변 대기</span></li>
+          <li><span>계약서 품목명과 HS 코드 표기</span><span class="st warn">불일치 1건</span></li>
+        </ul>
+        <p class="foot">확인하지 못한 항목은 미확인으로 적고, 근거 화면과 통화 기록을 붙입니다.</p>
+      </article>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <div><b><i data-lucide="languages"></i>한국어 · 中文</b><span>두 언어로 드리는 보고서</span></div>
+    <div><b><i data-lucide="shield-check"></i>대금 미보관</b><span>거래 대금은 당사자끼리 직접</span></div>
+    <div><b><i data-lucide="file-text"></i>서면 견적</b><span>범위와 금액을 먼저 문서로</span></div>
+    <div><b><i data-lucide="gift"></i>첫 1건 무료</b><span>거래처 확인 1건</span></div>
+  </div></div>
+
+  <div class="ticker"><div class="wrap"><span class="t">다루는 품목</span><span class="g">알루미늄 6063 압출 스크랩</span><span class="g">UBC 폐캔</span><span class="g">Zorba</span><span class="g">Tense</span><span class="g">구리 Millberry</span><span class="g">Birch/Cliff</span><span class="g">황동 Honey</span><span class="g">ADC12 합금괴</span></div></div>
+
+  <section class="block" style="padding-bottom:0"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">FOR WHOM</span><h2>국경 양쪽에서, 볼 수 없는 쪽을 대신 봅니다</h2></div></div>
+    <div class="aud">
+      <div class="ko"><span class="big"><i data-lucide="factory"></i></span><span class="who">한국 수출업체</span><h3>중국 바이어가 믿을 만한지 알고 싶을 때</h3>
+        <ul><li><i data-lucide="check"></i><span>처음 연락 온 바이어가 등록된 회사인지 확인</span></li><li><i data-lucide="check"></i><span>가격과 감량 조건을 중국어로 직접 확인</span></li><li><i data-lucide="check"></i><span>수출 신고에 필요한 바이어 서류를 받아 계약서와 대조</span></li></ul></div>
+      <div class="cn"><span class="big"><i data-lucide="ship"></i></span><span class="who">중국 바이어</span><h3>한국에서 실리는 물건을 직접 볼 수 없을 때</h3>
+        <ul><li><i data-lucide="check"></i><span>선적 현장 입회와 사진, 영상 기록</span></li><li><i data-lucide="check"></i><span>컨테이너 번호, 봉인 번호, 계근 수치 기록</span></li><li><i data-lucide="check"></i><span>한국 판매자와의 소통을 중국어로 지원</span></li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">SERVICES</span><h2>필요한 확인만 한 건씩 맡기실 수 있습니다</h2></div><a class="more arrow" href="#services">서비스 전체 보기 </a></div>
+    <div class="cards">
+      <a class="card" href="#services"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M8 8h5M8 12h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg></span><span class="zh" lang="zh">企业核查</span><h3>거래처 확인</h3><p>중국 회사가 실재하는지, 말한 내용이 등록 정보와 맞는지 확인합니다.</p><span class="go arrow">자세히 </span></a>
+      <a class="card" href="#services"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="10" rx="1"/><path d="M6 8v10M10 8v10M14 8v10M18 8v10"/><path d="M8 5l2 1.8L14 3"/></svg></span><span class="zh" lang="zh">装运前监装</span><h3>선적 전 검수 입회</h3><p>물건이 실리는 자리에 함께 있고, 본 그대로 사진과 영상으로 남깁니다.</p><span class="go arrow">자세히 </span></a>
+      <a class="card" href="#services"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M15 10h5v7h-2v2.5L15.5 17H12"/></svg></span><span class="zh" lang="zh">中文沟通</span><h3>중국어 교섭</h3><p>가격, 품질, 결제 조건을 중국어로 직접 통화하고 한국어로 정리합니다.</p><span class="go arrow">자세히 </span></a>
+      <a class="card" href="#services"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.2 2.2L15.5 12.5"/></svg></span><span class="zh" lang="zh">长期顾问</span><h3>월 정액</h3><p>거래가 반복되는 회사를 위해 확인, 입회, 교섭을 묶어 드립니다.</p><span class="go arrow">자세히 </span></a>
+    </div>
+  </div></section>
+
+  <section class="block soft"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">WHY</span><h2>문제가 생긴 뒤에는 되돌리기 어렵습니다</h2></div><p>메신저 대화와 명함만으로 컨테이너를 보내는 일이 아직 많습니다. 돈과 물건이 움직이기 전에 세 가지를 확인합니다.</p></div>
+    <div class="pillars">
+      <div class="pillar"><div class="pi"><i data-lucide="building-2"></i></div><span class="n">01 상대</span><h3>등록된 그 회사가 맞는지</h3><p>중국 공시 시스템의 등록 정보와 받은 서류를 대조하고, 대표 번호로 직접 전화해 담당자를 확인합니다.</p></div>
+      <div class="pillar"><div class="pi"><i data-lucide="files"></i></div><span class="n">02 서류</span><h3>계약서와 서류가 같은 말을 하는지</h3><p>품목명, 수량, 단가, HS 코드, 수입 주체가 계약서와 인보이스, 바이어 서류에서 일치하는지 맞춰 봅니다.</p></div>
+      <div class="pillar"><div class="pi"><i data-lucide="container"></i></div><span class="n">03 물건</span><h3>실리는 물건이 약속한 물건인지</h3><p>선적 현장에 입회해 적재 과정과 컨테이너 번호, 봉인 번호, 계근 수치를 기록합니다.</p></div>
+    </div>
+    <p class="sub">확인 없이 진행할 때 생기는 일</p>
+    <div class="risks" style="margin-top:16px">
+      <div class="risk"><i data-lucide="ghost"></i><h3>실체 없는 상대</h3><p>연락처와 명함은 있지만 등록 정보가 다른 회사인 경우</p></div>
+      <div class="risk"><i data-lucide="file-x"></i><h3>서류와 실물의 차이</h3><p>품목명이나 HS 코드가 서류마다 달라 통관에서 막히는 경우</p></div>
+      <div class="risk"><i data-lucide="package-x"></i><h3>혼입과 반송</h3><p>다른 원료가 섞여 도착지에서 되돌아오는 경우</p></div>
+      <div class="risk"><i data-lucide="message-circle-warning"></i><h3>말의 오해</h3><p>감량과 수분 조건을 서로 다르게 이해한 경우</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">PROCESS</span><h2>진행 순서</h2></div><p>상대 회사 이름과 지금까지 받은 서류만 있으면 시작할 수 있습니다.</p></div>
+    <div class="steps">
+      <div class="step"><span class="si"><i data-lucide="message-square"></i></span><h3>문의 접수</h3><p>거래 상황과 확인하고 싶은 점을 알려 주십니다.</p></div>
+      <div class="step"><span class="si"><i data-lucide="file-text"></i></span><h3>범위와 견적</h3><p>무엇을 확인하고 무엇은 못 하는지, 금액과 기간을 서면으로 드립니다.</p></div>
+      <div class="step"><span class="si"><i data-lucide="scan-search"></i></span><h3>확인 진행</h3><p>조회, 통화, 입회를 진행합니다. 이상한 점이 나오면 바로 알립니다.</p></div>
+      <div class="step"><span class="si"><i data-lucide="clipboard-check"></i></span><h3>보고서</h3><p>일치, 불일치, 미확인을 나눠 적고 근거를 붙여 드립니다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block soft"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">WHERE WE FIT</span><h2>거래 단계마다 필요한 확인이 다릅니다</h2></div><p>한 번의 거래는 다섯 단계를 거칩니다. 단계마다 생기는 문제와 저희가 하는 일을 정리했습니다.</p></div>
+    <div class="flow">
+      <div class="stage"><span class="dot"><i data-lucide="search"></i></span><div><h3>상대 찾기</h3><dl><div><dt>생기는 문제</dt><dd>실체가 없거나 이름만 빌린 회사</dd></div><div><dt>하는 일</dt><dd class="do">거래처 확인</dd></div></dl></div></div>
+      <div class="stage"><span class="dot"><i data-lucide="messages-square"></i></span><div><h3>조건 협의</h3><dl><div><dt>생기는 문제</dt><dd>품질과 감량 조건의 오해</dd></div><div><dt>하는 일</dt><dd class="do">중국어 교섭</dd></div></dl></div></div>
+      <div class="stage"><span class="dot"><i data-lucide="file-check"></i></span><div><h3>계약과 선금</h3><dl><div><dt>생기는 문제</dt><dd>계약서와 서류의 품목, 수량 불일치</dd></div><div><dt>하는 일</dt><dd class="do">서류 대조</dd></div></dl></div></div>
+      <div class="stage"><span class="dot"><i data-lucide="container"></i></span><div><h3>선적</h3><dl><div><dt>생기는 문제</dt><dd>약속과 다른 물건, 혼입</dd></div><div><dt>하는 일</dt><dd class="do">선적 전 검수 입회</dd></div></dl></div></div>
+      <div class="stage"><span class="dot"><i data-lucide="badge-check"></i></span><div><h3>도착과 잔금</h3><dl><div><dt>생기는 문제</dt><dd>중량과 품질 클레임</dd></div><div><dt>하는 일</dt><dd class="do">입회 기록을 근거로 제공</dd></div></dl></div></div>
+    </div>
+  </div></section>
+
+  <section class="block check"><div class="wrap">
+    <div class="head"><div><span class="eyebrow" style="color:#FF8A5C">CHECKLIST</span><h2>거래처 확인 보고서의 12개 항목</h2></div><p>받은 서류를 중국의 기업 공시 정보와 하나씩 맞춰 보고, 전화로 다시 확인합니다.</p></div>
+    <div class="twelve"><div>영업집조 사본의 진위</div><div>통일사회신용코드</div><div>법정대표자</div><div>등록자본</div><div>설립일과 영업 기간</div><div>경영범위</div><div>등기 상태</div><div>경영이상 명단 등재 여부</div><div>행정처벌 기록</div><div>등록 주소와 실제 사업장</div><div>대표 번호 통화</div><div>실제 수입 주체</div></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="banner">
+      <div><span class="eyebrow" style="color:#FF8A5C">2027년부터 바뀌는 것</span><h2>스크랩 수출, 이제 신고가 먼저입니다</h2><p>고철과 비철금속이 수출 신고 대상에 들어갔습니다. 바이어 쪽 서류를 중국어로 받아 계약서와 대조해 드립니다.</p><a class="btn arrow" href="#insights">자세히 읽기 </a></div>
+      <div class="facts"><div><span>시행</span><b>2027. 1. 1.</b></div><div><span>첨부 서류</span><b>수출계약서 · 분석자료</b></div><div><span>통지 기한</span><b>신고일부터 10일 이내</b></div></div>
+    </div>
+  </div></section>
+
+  <section class="block soft"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">INSIGHTS</span><h2>거래 전에 알아 둘 것</h2></div><a class="more arrow" href="#insights">전체 보기 </a></div>
+    <div class="posts" id="home-posts"></div>
+  </div></section>
+</div>
+
+<!-- ───────── 회사소개 ───────── -->
+<div class="view" data-view="about">
+  <div class="page-head"><div class="wrap"><span class="crumb">홈 › 회사소개</span><h1>회사소개</h1><p>한국과 중국 사이의 금속 스크랩 거래에서, 거래 당사자가 아닌 제3자로서 확인하는 일을 합니다.</p></div></div>
+  <section class="block"><div class="wrap two">
+    <div><span class="eyebrow">ABOUT</span><h2>말이 통하지 않아 생기는 손실을 줄입니다</h2></div>
+    <div>
+      <p class="lead">스크랩 거래는 물건을 보기 전에 돈이 움직이고, 돈을 받기 전에 물건이 떠납니다. 상대가 다른 나라에 있고 말이 다르면 그 사이에 확인할 방법이 마땅치 않습니다.</p>
+      <p><span data-brand>회사명</span>은 그 사이를 메웁니다. 한국 수출업체를 대신해 중국 바이어를 확인하고, 중국 바이어를 대신해 한국의 선적 현장을 확인합니다. 거래의 어느 쪽도 대리하지 않고, 본 것과 확인한 것을 보고서로 남깁니다.</p>
+    </div>
+  </div></section>
+  <section class="block soft"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">IMPARTIALITY</span><h2>공정성 선언</h2></div><p>확인하는 사람이 거래의 한쪽 편이 되면 보고서를 믿을 수 없게 됩니다. 그래서 하지 않는 일을 정해 두었습니다.</p></div>
+    <div class="vows">
+      <div class="vow"><h3><i data-lucide="wallet"></i><span>물건값을 맡지 않습니다</span></h3><p>대금은 거래 당사자끼리 직접 주고받습니다. 저희 계좌를 거치지 않습니다.</p></div>
+      <div class="vow"><h3><i data-lucide="scale"></i><span>결과를 보증하지 않습니다</span></h3><p>본 것과 확인한 것을 적습니다. 확인하지 못한 항목은 미확인으로 남깁니다.</p></div>
+      <div class="vow"><h3><i data-lucide="ban"></i><span>품목을 바꿔 적는 거래는 맡지 않습니다</span></h3><p>가격을 낮춰 신고하거나 품목을 다르게 적으려는 거래는 받지 않습니다.</p></div>
+      <div class="vow"><h3><i data-lucide="lock"></i><span>거래처를 가로채지 않습니다</span></h3><p>의뢰 과정에서 알게 된 거래처와 조건은 밖으로 내지 않으며, 이를 계약서에 적습니다.</p></div>
+    </div>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">TEAM</span><h2>일하는 사람</h2></div></div>
+    <div class="roles">
+      <div class="role"><div class="av">韓</div><div><span>한국 현장 · 계약</span><h3>한국 담당</h3><p>수출업체 상담, 견적과 계약, 선적 현장 입회와 기록을 맡습니다.</p></div></div>
+      <div class="role"><div class="av">中</div><div><span>중국어 교섭 · 조회</span><h3>중국 담당</h3><p>원어민 수준의 중국어로 바이어와 직접 통화하고, 중국 등록 정보를 조회해 대조합니다.</p></div></div>
+    </div>
+  </div></section>
+  <section class="block soft"><div class="wrap two">
+    <div><span class="eyebrow">COMPANY</span><h2>회사 개요</h2></div>
+    <table class="info">
+      <tr><th>상호</th><td><span data-brand>회사명</span></td></tr>
+      <tr><th>대표</th><td><span class="tbd">확정 전</span></td></tr>
+      <tr><th>사업 내용</th><td>한중 무역 거래처 확인, 선적 전 검수 입회, 중국어 교섭 지원</td></tr>
+      <tr><th>취급 품목</th><td>알루미늄 스크랩, 구리 스크랩, 합금괴</td></tr>
+      <tr><th>소재지</th><td><span class="tbd">확정 전</span></td></tr>
+      <tr><th>사업자등록번호</th><td><span class="tbd">확정 전</span></td></tr>
+    </table>
+  </div></section>
+</div>
+
+<!-- ───────── 서비스 ───────── -->
+<div class="view" data-view="services">
+  <div class="page-head"><div class="wrap"><span class="crumb">홈 › 서비스</span><h1>서비스</h1><p>한국 수출업체에는 중국 쪽 확인을, 중국 바이어에는 한국 쪽 확인을 해 드립니다. 보고서는 한국어와 중국어로 드립니다.</p></div></div>
+  <section class="block"><div class="wrap">
+    <div class="svc"><div><h3>거래처 확인</h3><div class="zh" lang="zh">企业核查</div></div>
+      <div><p>처음 거래하는 중국 회사가 실재하는지, 말한 내용이 등록 정보와 맞는지 확인합니다.</p><ul><li>영업집조와 중국 공시 시스템 등록 정보 대조</li><li>법정대표자, 등록자본, 경영범위, 등기 상태 확인</li><li>대표 번호로 직접 통화해 담당자 재직 확인</li><li>항목별 일치, 불일치, 미확인을 적은 보고서 1부</li></ul></div>
+      <div class="quote"><dl><div><dt>이런 때</dt><dd>첫 거래, 선금 송금 전</dd></div><div><dt>결과물</dt><dd>확인 보고서 (한·중)</dd></div><div><dt>요금</dt><dd class="price">20만 원부터</dd></div></dl></div></div>
+    <div class="svc"><div><h3>선적 전 검수 입회</h3><div class="zh" lang="zh">装运前监装</div></div>
+      <div><p>한국 야적장이나 공장에서 물건이 실리는 자리에 함께 있고, 본 그대로 기록해 바이어에게 전합니다.</p><ul><li>적재 전, 적재 중, 봉인까지 사진과 영상 기록</li><li>컨테이너 번호와 봉인 번호 기록</li><li>계근 수치 기록</li><li>계약 품목과 눈으로 본 상태의 차이 기재</li></ul></div>
+      <div class="quote"><dl><div><dt>이런 때</dt><dd>바이어가 현장에 올 수 없을 때</dd></div><div><dt>결과물</dt><dd>입회 기록 (한·중), 사진·영상</dd></div><div><dt>요금</dt><dd class="price">25만 원부터</dd></div><div><dt>비고</dt><dd>교통비 별도</dd></div></dl></div></div>
+    <div class="svc"><div><h3>중국어 교섭</h3><div class="zh" lang="zh">中文沟通</div></div>
+      <div><p>가격, 품질 조건, 결제 조건을 중국어로 직접 통화하고 대화 내용을 한국어로 정리해 드립니다.</p><ul><li>원어민 수준 담당자가 직접 통화</li><li>통화 요지 한국어 정리</li><li>합의한 내용을 양쪽 언어 문서로 확인</li></ul></div>
+      <div class="quote"><dl><div><dt>이런 때</dt><dd>조건 협의, 클레임 대응</dd></div><div><dt>결과물</dt><dd>통화 요지, 합의 확인서</dd></div><div><dt>요금</dt><dd class="price">30만 원부터</dd></div></dl></div></div>
+    <div class="svc"><div><h3>월 정액</h3><div class="zh" lang="zh">长期顾问</div></div>
+      <div><p>거래가 반복되는 회사를 위한 묶음입니다. 확인, 입회, 교섭을 필요한 대로 나눠 쓰실 수 있습니다.</p><ul><li>한 달 4회까지 이용</li><li>급한 통화 우선 처리</li><li>월말 정리 보고</li></ul></div>
+      <div class="quote"><dl><div><dt>이런 때</dt><dd>매달 선적이 있을 때</dd></div><div><dt>결과물</dt><dd>건별 보고서, 월말 보고</dd></div><div><dt>요금</dt><dd class="price">월 100만 원</dd></div></dl></div></div>
+    <p class="fine">금액은 부가세 별도이며 범위에 따라 달라집니다. 시작 전에 범위와 금액을 서면으로 드립니다. 수출 신고와 통관 대행은 하지 않으며, 필요하시면 관세사를 연결해 드립니다.</p>
+  </div></section>
+  <section class="block soft"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">FAQ</span><h2>자주 묻는 질문</h2></div></div>
+    <div class="qa">
+      <div><h3>스크랩이 아닌 품목도 됩니까?</h3><p>거래처 확인과 중국어 교섭은 품목과 관계없이 가능합니다. 검수 입회는 금속 스크랩과 합금괴를 우선합니다.</p></div>
+      <div><h3>중국 현지에도 가십니까?</h3><p>지금은 중국 쪽은 조회와 통화로, 한국 쪽은 현장 입회로 확인합니다. 중국 현지 방문이 필요하면 따로 상의합니다.</p></div>
+      <div><h3>문제가 발견되면 어떻게 됩니까?</h3><p>발견한 내용과 근거를 그대로 전합니다. 거래를 계속할지는 의뢰하신 쪽이 정합니다.</p></div>
+      <div><h3>무료 1건에는 무엇이 포함됩니까?</h3><p>거래처 확인 1건입니다. 보고서를 받아 보시고 쓸모가 있으면 다음부터 유료로 맡기시면 됩니다.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ───────── 인사이트 ───────── -->
+<div class="view" data-view="insights">
+  <div class="page-head"><div class="wrap"><span class="crumb">홈 › 인사이트</span><h1>인사이트</h1><p>한중 스크랩 거래에서 바뀌는 제도와 확인 요령을 정리합니다.</p></div></div>
+  <section class="block"><div class="wrap">
+    <article class="article" id="post-1"><div class="meta"><b>제도</b><time>2026. 12.</time></div><div>
+      <h2>2027년 1월 1일, 스크랩 수출 신고제가 시작됩니다</h2>
+      <p>고철과 비철금속 스크랩이 수출 신고 대상에 새로 들어갔습니다. 그동안 두 품목은 폐기물 수출입 신고에서 빠져 있었고, 구리 스크랩을 고철로 속여 내보내는 사례가 이어지자 정부가 제도를 고쳤습니다.</p>
+      <ul class="pts"><li>수출할 때 폐기물 분석자료와 수출계약서 등을 붙여 신고합니다.</li><li>신고를 받은 날부터 10일 이내에 수리 여부를 통지받습니다.</li><li>같은 상대에게 반복해 보내면 12개월 범위에서 한꺼번에 신고할 수 있습니다.</li><li>비철금속 수입은 신고 대상에서 빠집니다.</li></ul>
+      <p>수출업체 쪽에서는 바이어와 맺은 계약서 내용이 실제 선적과 맞아야 하고, 선적 일정에 신고 기간을 넣어야 합니다. 세부 요건은 담당 관세사에게 확인하시기 바랍니다.</p>
+      <p class="srcs">근거: 폐기물의 국가 간 이동 및 그 처리에 관한 법률 제18조의2, 같은 법 적용대상 폐기물의 품목 고시(2027. 1. 1. 시행). 철강금속신문 2026. 12. 21., 에너지데일리 2026. 7. 16. 보도.</p>
+    </div></article>
+    <article class="article" id="post-2"><div class="meta"><b>중국 제도</b><time>2026. 12.</time></div><div>
+      <h2>중국은 기준에 맞는 재생 구리·알루미늄 원료만 받습니다</h2>
+      <p>중국은 2024년 11월 15일부터 재생 구리와 재생 알루미늄 원료의 수입 기준을 새로 적용하고 있습니다. 기준에 맞는 원료는 폐기물이 아닌 일반 화물로 수입할 수 있고, 맞지 않으면 통관이 막힙니다.</p>
+      <ul class="pts"><li>다른 종류의 원료나 이물질이 섞이면 안 됩니다.</li><li>품목 분류와 HS 코드가 서류와 실물에서 같아야 합니다.</li><li>기준에 못 미치면 반송될 수 있고, 그 비용은 대개 보낸 쪽에 돌아옵니다.</li></ul>
+      <p>그래서 중국 바이어는 선적 전에 물건 상태를 확인하고 싶어 합니다. 선적 전 검수 입회는 이 확인을 한국 현장에서 대신하는 일입니다.</p>
+      <p class="srcs">근거: 중국 생태환경부 등 공고 2024년 제23호(2024. 11. 15. 시행).</p>
+    </div></article>
+    <article class="article" id="post-3"><div class="meta"><b>확인 요령</b><time>2026. 12.</time></div><div>
+      <h2>중국 영업집조에서 먼저 볼 다섯 가지</h2>
+      <p>중국 회사가 보내 준 영업집조(营业执照) 사본은 출발점입니다. 사본만 믿지 말고 중국의 기업 공시 시스템에서 같은 내용이 나오는지 대조해야 합니다.</p>
+      <ol><li><b>통일사회신용코드</b> 18자리가 공시 정보와 같은지</li><li><b>법정대표자</b>가 계약서에 서명하는 사람과 어떤 관계인지</li><li><b>등록자본</b>과 설립일이 거래 규모에 비해 어색하지 않은지</li><li><b>경영범위</b>에 재생금속 가공이나 수입이 들어 있는지</li><li><b>등기 상태</b>가 정상 영업 중인지</li></ol>
+      <p>다섯 가지가 모두 맞아도 실제 수입 주체가 다른 회사인 경우가 있습니다. 통관을 어느 회사 이름으로 하는지는 따로 물어야 합니다.</p>
+    </div></article>
+  </div></section>
+</div>
+
+<!-- ───────── 문의 ───────── -->
+<div class="view" data-view="contact">
+  <div class="page-head"><div class="wrap"><span class="crumb">홈 › 문의</span><h1>견적 문의</h1><p>상대 회사 이름과 걱정되는 점을 알려 주시면, 확인할 수 있는 범위와 금액을 서면으로 답해 드립니다.</p></div></div>
+  <section class="block"><div class="wrap contact">
+    <form class="ask" id="ask" novalidate>
+      <div class="f"><label for="f-company">회사명</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="f"><label for="f-person">담당자</label><input id="f-person" name="person" autocomplete="name"></div>
+      <div class="f"><label for="f-reach">연락처</label><input id="f-reach" name="reach" placeholder="전화 또는 이메일"></div>
+      <div class="f"><label for="f-kind">필요한 서비스</label><select id="f-kind" name="kind"><option>거래처 확인</option><option>선적 전 검수 입회</option><option>중국어 교섭</option><option>월 정액</option><option>아직 모르겠음</option></select></div>
+      <div class="f full"><label for="f-target">확인할 상대 회사</label><input id="f-target" name="target" placeholder="중국어 회사명 그대로 적어 주세요"></div>
+      <div class="f full"><label for="f-note">거래 상황과 걱정되는 점</label><textarea id="f-note" name="note" placeholder="품목, 대략의 물량, 지금까지 받은 서류, 걱정되는 점"></textarea></div>
+      <div class="form-foot"><button class="btn navy" type="submit">문의 내용 복사</button><span class="msg" id="ask-msg" role="status">시안 단계라 전송은 아직 연결되지 않았습니다. 복사해서 전화나 메신저로 보내 주세요.</span></div>
+    </form>
+    <aside class="side">
+      <h3>바로 연락하기</h3>
+      <dl><dt>전화</dt><dd><span class="tbd">000-0000-0000</span></dd><dt>이메일</dt><dd><span class="tbd">확정 전</span></dd><dt lang="zh">微信</dt><dd><span class="tbd">확정 전</span></dd><dt>시간</dt><dd>평일 09:00 ~ 18:00</dd></dl>
+      <p class="tip">첫 1건(거래처 확인)은 비용을 받지 않습니다. 영업집조 사본이나 명함 사진이 있으면 함께 보내 주세요.</p>
+    </aside>
+  </div></section>
+</div>
+
+<div class="cta-band"><div class="wrap"><div><h2>보내기 전에 한 번만 물어보세요</h2><p>확인할 수 있는 범위를 먼저 답해 드립니다.</p></div><a class="btn arrow" href="#contact">견적 문의 </a></div></div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><div class="fbrand" data-brand>회사명</div><p>한국과 중국 사이 금속 스크랩 거래의 상대, 서류, 물건을 제3자로서 확인합니다.</p></div>
+    <div><h4>서비스</h4><ul><li><a href="#services">거래처 확인</a></li><li><a href="#services">선적 전 검수 입회</a></li><li><a href="#services">중국어 교섭</a></li><li><a href="#services">월 정액</a></li></ul></div>
+    <div><h4>회사</h4><ul><li><a href="#about">회사소개</a></li><li><a href="#about">공정성 선언</a></li><li><a href="#insights">인사이트</a></li></ul></div>
+    <div><h4>문의</h4><ul><li>000-0000-0000</li><li>평일 09:00 ~ 18:00</li><li><a href="#contact">견적 문의</a></li></ul></div>
+  </div>
+  <div class="legal"><span><span data-brand>회사명</span> · 대표 (확정 전) · 사업자등록번호 (확정 전) · 주소 (확정 전)</span><span>본 서비스는 법률, 관세, 세무 자문이 아닙니다.</span></div>
+</div></footer>
+
+<script>
+// 회사명이 정해지면 BRAND만 바꾸고, 맨 위 시안 띠를 지우면 됩니다.
+const BRAND = "회사명";
+const setBrand = n => document.querySelectorAll("[data-brand]").forEach(el => { el.textContent = n; });
+setBrand(BRAND);
+document.querySelectorAll(".names button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".names button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  setBrand(b.dataset.name); window.applyLang?.();
+}));
+
+// 첫 화면의 컨테이너 더미
+(() => {
+  const cols = ["#E4572E", "#1F4E79", "#2B6777", "#8A97A6", "#C9A227", "#1F4E79", "#E4572E", "#3C5A78"];
+  const g = document.getElementById("stack"); let h = "", k = 0;
+  const stacks = [[40,4],[250,5],[460,3],[670,5],[1180,4],[1390,3]];
+  for (const [x, n] of stacks) for (let r = 0; r < n; r++) {
+    const y = 470 - (r + 1) * 82, c = cols[(k++ * 3 + r) % cols.length];
+    h += `<rect x="${x}" y="${y}" width="200" height="78" fill="${c}"/><rect x="${x}" y="${y}" width="200" height="78" fill="url(#rib)"/><rect x="${x + 6}" y="${y + 6}" width="6" height="66" fill="#000" opacity=".25"/>`;
+  }
+  g.innerHTML = h;
+})();
+
+// 글 목록 (홈의 카드)
+const POSTS = [
+  { id: "post-1", cat: "제도", title: "2027년 1월 1일, 스크랩 수출 신고제가 시작됩니다", sum: "고철과 비철금속이 수출 신고 대상에 들어갔습니다. 수출업체가 준비할 것을 정리했습니다.", c: "#E4572E" },
+  { id: "post-2", cat: "중국 제도", title: "중국은 기준에 맞는 재생 구리·알루미늄 원료만 받습니다", sum: "섞이면 통관이 막힙니다. 바이어가 선적 전 확인을 원하는 이유입니다.", c: "#2B6777" },
+  { id: "post-3", cat: "확인 요령", title: "중국 영업집조에서 먼저 볼 다섯 가지", sum: "사본만 믿지 말고 공시 정보와 대조해야 합니다.", c: "#C9A227" },
+];
+document.getElementById("home-posts").innerHTML = POSTS.map((p, i) => `
+  <a class="post" href="#insights"><div class="thumb"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="132" fill="#12314F"/>${[0,1,2,3].map(j => `<rect x="${30 + j * 92 + i * 14}" y="${44 - ((j + i) % 3) * 14}" width="84" height="${88 + ((j + i) % 3) * 14}" fill="${j === i ? p.c : "#1B4468"}"/><rect x="${30 + j * 92 + i * 14}" y="${44 - ((j + i) % 3) * 14}" width="84" height="150" fill="url(#rib)"/>`).join("")}</svg></div>
+  <div class="body"><span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.sum}</p><time>2026. 12.</time></div></a>`).join("");
+
+try { lucide.createIcons(); } catch {}
+
+// 화면 전환
+const VIEWS = ["home", "about", "services", "insights", "contact"];
+function show() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.dataset.view === v));
+  document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", show); show();
+
+// 문의 양식: 전송 대신 복사
+document.getElementById("ask").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById("ask-msg");
+  if (!v("f-reach") && !v("f-note")) { msg.textContent = (window.tr?.("연락처와 걱정되는 점 가운데 하나는 적어 주세요.") ?? "연락처와 걱정되는 점 가운데 하나는 적어 주세요."); return; }
+  const text = [`[견적 문의]`, `회사명: ${v("f-company")}`, `담당자: ${v("f-person")}`, `연락처: ${v("f-reach")}`, `서비스: ${v("f-kind")}`, `상대 회사: ${v("f-target")}`, `내용: ${v("f-note")}`].join("\n");
+  try { await navigator.clipboard.writeText(text); msg.textContent = (window.tr?.("문의 내용을 복사했습니다. 전화나 메신저로 보내 주세요. 아직 전송되지는 않았습니다.") ?? "문의 내용을 복사했습니다. 전화나 메신저로 보내 주세요. 아직 전송되지는 않았습니다."); }
+  catch { msg.textContent = (window.tr?.("복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.") ?? "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요."); }
+});
+</script>
+<script>
+// 중국어 문장. 왼쪽은 화면의 한국어 문장 그대로, 오른쪽이 중국어입니다. 공동 창업자 확인 전 초안입니다.
+const ZH = {
+"회사소개":"公司简介","서비스":"服务项目","인사이트":"行业资讯","문의":"联系我们","견적 문의":"咨询报价",
+"평일 09:00 ~ 18:00 (한국 시간)":"工作日 09:00 ~ 18:00（韩国时间）","상담":"咨询电话",
+"한국 ⇄ 중국 금속 스크랩 거래 확인":"韩中金属废料贸易核查",
+"보내기 전에,":"交易之前，","상대와 서류와 물건을":"对方、单据、货物","대신 확인":"我们替您核实","합니다":"",
+"중국어로 직접 묻고, 선적 현장에서 직접 봅니다. 확인한 사실만 한국어와 중국어 보고서로 드립니다.":"我们用中文直接沟通，到装运现场亲眼确认，只把核实过的事实写进韩中双语报告。",
+"서비스 보기":"查看服务",
+"거래처 확인 보고서":"交易对象核查报告","예시":"示例","대상":"对象","의뢰":"委托内容",
+"알루미늄 스크랩 수출 전 상대 확인":"铝废料出口前的买方核查",
+"영업집조와 통일사회신용코드 18자리 대조":"营业执照与统一社会信用代码（18位）核对","일치":"一致",
+"법정대표자, 등록자본, 설립일":"法定代表人、注册资本、成立日期","확인":"已确认",
+"경영범위에 재생금속 가공 포함":"经营范围包含再生金属加工",
+"실제 수입 주체와 통관 이력":"实际进口主体与报关记录","답변 대기":"待回复",
+"계약서 품목명과 HS 코드 표기":"合同品名与HS编码","불일치 1건":"1处不一致",
+"확인하지 못한 항목은 미확인으로 적고, 근거 화면과 통화 기록을 붙입니다.":"无法核实的项目会注明“未核实”，并附上查询截图和通话记录。",
+"한국어 · 中文":"韩文 · 中文","두 언어로 드리는 보고서":"双语报告",
+"대금 미보관":"不经手货款","거래 대금은 당사자끼리 직접":"货款由买卖双方直接结算",
+"서면 견적":"书面报价","범위와 금액을 먼저 문서로":"先以书面确认范围和费用",
+"첫 1건 무료":"首单免费","거래처 확인 1건":"企业核查1次",
+"필요한 확인만 한 건씩 맡기실 수 있습니다":"按需委托，一次一项","서비스 전체 보기":"查看全部服务",
+"거래처 확인":"企业核查","선적 전 검수 입회":"装运前监装","중국어 교섭":"韩中沟通协调","월 정액":"月度套餐",
+"중국 회사가 실재하는지, 말한 내용이 등록 정보와 맞는지 확인합니다.":"核实中国公司是否真实存在，其说法是否与登记信息一致。",
+"물건이 실리는 자리에 함께 있고, 본 그대로 사진과 영상으로 남깁니다.":"在装货现场全程见证，如实拍照、录像留存。",
+"가격, 품질, 결제 조건을 중국어로 직접 통화하고 한국어로 정리합니다.":"就价格、质量、付款条件直接通话沟通，并整理成双方都能看懂的文字。",
+"거래가 반복되는 회사를 위해 확인, 입회, 교섭을 묶어 드립니다.":"为长期交易的企业提供核查、监装、沟通的组合服务。",
+"자세히":"了解详情",
+"문제가 생긴 뒤에는 되돌리기 어렵습니다":"出了问题再挽回，就难了",
+"메신저 대화와 명함만으로 컨테이너를 보내는 일이 아직 많습니다. 돈과 물건이 움직이기 전에 세 가지를 확인합니다.":"仅凭聊天记录和名片就发柜的情况仍然不少。在钱和货动起来之前，我们核实三件事。",
+"01 상대":"01 对方","등록된 그 회사가 맞는지":"是不是登记在册的那家公司",
+"중국 공시 시스템의 등록 정보와 받은 서류를 대조하고, 대표 번호로 직접 전화해 담당자를 확인합니다.":"将收到的资料与企业信用信息公示系统的登记信息逐项核对，并拨打公司总机确认联系人身份。",
+"02 서류":"02 单据","계약서와 서류가 같은 말을 하는지":"合同与单据是否一致",
+"품목명, 수량, 단가, HS 코드, 수입 주체가 계약서와 인보이스, 바이어 서류에서 일치하는지 맞춰 봅니다.":"逐项核对品名、数量、单价、HS编码、进口主体在合同、发票及买方资料中是否一致。",
+"03 물건":"03 货物","실리는 물건이 약속한 물건인지":"装上柜的是不是约定的货",
+"선적 현장에 입회해 적재 과정과 컨테이너 번호, 봉인 번호, 계근 수치를 기록합니다.":"到装运现场见证装柜过程，记录箱号、封号和过磅数据。",
+"진행 순서":"服务流程","상대 회사 이름과 지금까지 받은 서류만 있으면 시작할 수 있습니다.":"只需提供对方公司名称和已收到的资料，即可开始。",
+"문의 접수":"提出咨询","거래 상황과 확인하고 싶은 점을 알려 주십니다.":"告诉我们交易情况和想核实的内容。",
+"범위와 견적":"范围与报价","무엇을 확인하고 무엇은 못 하는지, 금액과 기간을 서면으로 드립니다.":"以书面说明能核实什么、不能核实什么，以及费用和时间。",
+"확인 진행":"开展核实","조회, 통화, 입회를 진행합니다. 이상한 점이 나오면 바로 알립니다.":"进行查询、通话和现场见证，发现异常立即告知。",
+"보고서":"出具报告","일치, 불일치, 미확인을 나눠 적고 근거를 붙여 드립니다.":"按“一致、不一致、未核实”分项列明，并附上依据。",
+"2027년부터 바뀌는 것":"2027年起的变化","스크랩 수출, 이제 신고가 먼저입니다":"韩国废料出口，须先申报",
+"고철과 비철금속이 수출 신고 대상에 들어갔습니다. 바이어 쪽 서류를 중국어로 받아 계약서와 대조해 드립니다.":"废钢和有色金属废料已纳入韩国出口申报范围。我们协助收集买方资料，并与合同逐项核对。",
+"자세히 읽기":"阅读全文","시행":"施行日期","첨부 서류":"所需材料","수출계약서 · 분석자료":"出口合同 · 成分分析资料","통지 기한":"答复期限","신고일부터 10일 이내":"自申报之日起10日内",
+"거래 전에 알아 둘 것":"交易前须知","전체 보기":"查看全部",
+"제도":"韩国制度","2027년 1월 1일, 스크랩 수출 신고제가 시작됩니다":"2027年1月1日起，韩国实施废料出口申报制",
+"고철과 비철금속이 수출 신고 대상에 들어갔습니다. 수출업체가 준비할 것을 정리했습니다.":"废钢和有色金属废料纳入出口申报范围，我们整理了出口方需要准备的事项。",
+"중국 제도":"中国制度","중국은 기준에 맞는 재생 구리·알루미늄 원료만 받습니다":"中国只接受符合标准的再生铜、再生铝原料",
+"섞이면 통관이 막힙니다. 바이어가 선적 전 확인을 원하는 이유입니다.":"混杂即无法通关，这正是买方希望装运前确认的原因。",
+"확인 요령":"核查要点","중국 영업집조에서 먼저 볼 다섯 가지":"看营业执照，先看这五项",
+"사본만 믿지 말고 공시 정보와 대조해야 합니다.":"不能只看复印件，还要与公示信息核对。",
+"홈 › 회사소개":"首页 › 公司简介",
+"한국과 중국 사이의 금속 스크랩 거래에서, 거래 당사자가 아닌 제3자로서 확인하는 일을 합니다.":"在韩中金属废料贸易中，我们以独立第三方的身份提供核查服务。",
+"말이 통하지 않아 생기는 손실을 줄입니다":"减少因语言不通造成的损失",
+"스크랩 거래는 물건을 보기 전에 돈이 움직이고, 돈을 받기 전에 물건이 떠납니다. 상대가 다른 나라에 있고 말이 다르면 그 사이에 확인할 방법이 마땅치 않습니다.":"废料贸易往往是没见到货就要付款，没收到款就要发货。对方在另一个国家、语言又不通时，中间几乎无从核实。",
+"은 그 사이를 메웁니다. 한국 수출업체를 대신해 중국 바이어를 확인하고, 중국 바이어를 대신해 한국의 선적 현장을 확인합니다. 거래의 어느 쪽도 대리하지 않고, 본 것과 확인한 것을 보고서로 남깁니다.":" 正是为填补这段空白而存在。我们替韩国出口商核实中国买方，替中国买方确认韩国的装运现场。我们不代理任何一方，只把看到的和核实过的写进报告。",
+"공정성 선언":"公正性声明",
+"확인하는 사람이 거래의 한쪽 편이 되면 보고서를 믿을 수 없게 됩니다. 그래서 하지 않는 일을 정해 두었습니다.":"核查方一旦偏向交易的某一方，报告就不再可信。因此我们明确了“不做”的事。",
+"물건값을 맡지 않습니다":"不经手货款","대금은 거래 당사자끼리 직접 주고받습니다. 저희 계좌를 거치지 않습니다.":"货款由买卖双方直接结算，不经过我方账户。",
+"결과를 보증하지 않습니다":"不对结果作担保","본 것과 확인한 것을 적습니다. 확인하지 못한 항목은 미확인으로 남깁니다.":"只写看到的和核实过的，无法核实的项目注明“未核实”。",
+"품목을 바꿔 적는 거래는 맡지 않습니다":"不接受伪报品名的委托","가격을 낮춰 신고하거나 품목을 다르게 적으려는 거래는 받지 않습니다.":"凡意图低报价格或伪报品名的交易，一律不接。",
+"거래처를 가로채지 않습니다":"不抢客户","의뢰 과정에서 알게 된 거래처와 조건은 밖으로 내지 않으며, 이를 계약서에 적습니다.":"委托过程中知悉的客户和交易条件绝不外泄，并写入合同。",
+"일하는 사람":"团队","한국 현장 · 계약":"韩国现场 · 合同","한국 담당":"韩国负责人",
+"수출업체 상담, 견적과 계약, 선적 현장 입회와 기록을 맡습니다.":"负责出口商咨询、报价与合同、装运现场见证与记录。",
+"중국어 교섭 · 조회":"中文沟通 · 信息查询","중국 담당":"中国负责人",
+"원어민 수준의 중국어로 바이어와 직접 통화하고, 중국 등록 정보를 조회해 대조합니다.":"以母语水平的中文与买方直接通话，并查询、核对中国企业登记信息。",
+"회사 개요":"公司概况","상호":"公司名称","대표":"代表人","확정 전":"待定","사업 내용":"业务范围",
+"한중 무역 거래처 확인, 선적 전 검수 입회, 중국어 교섭 지원":"韩中贸易企业核查、装运前监装、沟通协调",
+"취급 품목":"主要品类","알루미늄 스크랩, 구리 스크랩, 합금괴":"铝废料、铜废料、合金锭","소재지":"所在地","사업자등록번호":"营业登记号",
+"홈 › 서비스":"首页 › 服务项目",
+"한국 수출업체에는 중국 쪽 확인을, 중국 바이어에는 한국 쪽 확인을 해 드립니다. 보고서는 한국어와 중국어로 드립니다.":"为韩国出口商核实中国一方，为中国买方确认韩国一方。报告以韩中双语提供。",
+"처음 거래하는 중국 회사가 실재하는지, 말한 내용이 등록 정보와 맞는지 확인합니다.":"核实初次交易的中国公司是否真实存在，其说法是否与登记信息一致。",
+"영업집조와 중국 공시 시스템 등록 정보 대조":"营业执照与公示系统登记信息核对",
+"법정대표자, 등록자본, 경영범위, 등기 상태 확인":"确认法定代表人、注册资本、经营范围、登记状态",
+"대표 번호로 직접 통화해 담당자 재직 확인":"拨打总机确认联系人在职",
+"항목별 일치, 불일치, 미확인을 적은 보고서 1부":"分项注明一致、不一致、未核实的报告1份",
+"이런 때":"适用场景","첫 거래, 선금 송금 전":"首次交易、支付预付款之前","결과물":"交付成果","확인 보고서 (한·중)":"核查报告（韩·中）","요금":"费用","20만 원부터":"20万韩元起",
+"한국 야적장이나 공장에서 물건이 실리는 자리에 함께 있고, 본 그대로 기록해 바이어에게 전합니다.":"在韩国堆场或工厂的装货现场全程见证，如实记录并交给买方。",
+"적재 전, 적재 중, 봉인까지 사진과 영상 기록":"装柜前、装柜中至施封的照片和视频","컨테이너 번호와 봉인 번호 기록":"记录箱号和封号","계근 수치 기록":"记录过磅数据","계약 품목과 눈으로 본 상태의 차이 기재":"注明合同品名与目测状况的差异",
+"바이어가 현장에 올 수 없을 때":"买方无法到场时","입회 기록 (한·중), 사진·영상":"监装记录（韩·中）、照片和视频","25만 원부터":"25万韩元起","비고":"备注","교통비 별도":"交通费另计",
+"가격, 품질 조건, 결제 조건을 중국어로 직접 통화하고 대화 내용을 한국어로 정리해 드립니다.":"就价格、质量条件、付款条件直接通话沟通，并将内容整理成文字。",
+"원어민 수준 담당자가 직접 통화":"由母语水平的负责人直接通话","통화 요지 한국어 정리":"整理通话要点","합의한 내용을 양쪽 언어 문서로 확인":"以双语文件确认达成的一致",
+"조건 협의, 클레임 대응":"条件磋商、索赔处理","통화 요지, 합의 확인서":"通话要点、确认书","30만 원부터":"30万韩元起",
+"거래가 반복되는 회사를 위한 묶음입니다. 확인, 입회, 교섭을 필요한 대로 나눠 쓰실 수 있습니다.":"面向长期交易企业的组合服务，核查、监装、沟通可按需分配使用。",
+"한 달 4회까지 이용":"每月最多4次","급한 통화 우선 처리":"紧急通话优先处理","월말 정리 보고":"月末汇总报告",
+"매달 선적이 있을 때":"每月都有装运时","건별 보고서, 월말 보고":"单次报告、月末汇总","월 100만 원":"每月100万韩元",
+"금액은 부가세 별도이며 범위에 따라 달라집니다. 시작 전에 범위와 금액을 서면으로 드립니다. 수출 신고와 통관 대행은 하지 않으며, 필요하시면 관세사를 연결해 드립니다.":"以上金额不含增值税，并视范围调整。开始前我们会以书面确认范围和费用。我们不代办出口申报和报关，如有需要可为您介绍报关行。",
+"자주 묻는 질문":"常见问题",
+"스크랩이 아닌 품목도 됩니까?":"废料以外的品类也可以吗？","거래처 확인과 중국어 교섭은 품목과 관계없이 가능합니다. 검수 입회는 금속 스크랩과 합금괴를 우선합니다.":"企业核查和沟通协调不限品类；监装以金属废料和合金锭为主。",
+"중국 현지에도 가십니까?":"你们会去中国现场吗？","지금은 중국 쪽은 조회와 통화로, 한국 쪽은 현장 입회로 확인합니다. 중국 현지 방문이 필요하면 따로 상의합니다.":"目前中国一方以查询和通话核实，韩国一方以现场见证确认。如需赴中国现场，可另行商议。",
+"문제가 발견되면 어떻게 됩니까?":"发现问题怎么办？","발견한 내용과 근거를 그대로 전합니다. 거래를 계속할지는 의뢰하신 쪽이 정합니다.":"我们会如实告知发现的问题和依据，是否继续交易由委托方决定。",
+"무료 1건에는 무엇이 포함됩니까?":"首单免费包含什么？","거래처 확인 1건입니다. 보고서를 받아 보시고 쓸모가 있으면 다음부터 유료로 맡기시면 됩니다.":"包含1次企业核查。您看过报告、觉得有用，之后再付费委托即可。",
+"홈 › 인사이트":"首页 › 行业资讯","한중 스크랩 거래에서 바뀌는 제도와 확인 요령을 정리합니다.":"整理韩中废料贸易中的制度变化和核查要点。",
+"고철과 비철금속 스크랩이 수출 신고 대상에 새로 들어갔습니다. 그동안 두 품목은 폐기물 수출입 신고에서 빠져 있었고, 구리 스크랩을 고철로 속여 내보내는 사례가 이어지자 정부가 제도를 고쳤습니다.":"废钢和有色金属废料新纳入韩国出口申报范围。此前这两类一直不在废弃物进出口申报之列，因屡次出现将铜废料伪报为废钢出口的情况，韩国政府修改了制度。",
+"수출할 때 폐기물 분석자료와 수출계약서 등을 붙여 신고합니다.":"出口时须附成分分析资料和出口合同等进行申报。",
+"신고를 받은 날부터 10일 이내에 수리 여부를 통지받습니다.":"主管部门自收到申报之日起10日内答复是否受理。",
+"같은 상대에게 반복해 보내면 12개월 범위에서 한꺼번에 신고할 수 있습니다.":"向同一买方多次出口的，可在12个月范围内一次性申报。",
+"비철금속 수입은 신고 대상에서 빠집니다.":"有色金属废料的进口不在申报之列。",
+"수출업체 쪽에서는 바이어와 맺은 계약서 내용이 실제 선적과 맞아야 하고, 선적 일정에 신고 기간을 넣어야 합니다. 세부 요건은 담당 관세사에게 확인하시기 바랍니다.":"对出口方而言，与买方签订的合同内容须与实际装运一致，装运计划中也要预留申报时间。具体要求请向报关行确认。",
+"근거: 폐기물의 국가 간 이동 및 그 처리에 관한 법률 제18조의2, 같은 법 적용대상 폐기물의 품목 고시(2027. 1. 1. 시행). 철강금속신문 2026. 12. 21., 에너지데일리 2026. 7. 16. 보도.":"依据：韩国《废弃物越境转移及其处置法》第18条之2及其适用品目告示（2027年1月1日施行）；韩国《钢铁金属新闻》2026年12月21日、《能源日报》2026年7月16日报道。",
+"중국은 2024년 11월 15일부터 재생 구리와 재생 알루미늄 원료의 수입 기준을 새로 적용하고 있습니다. 기준에 맞는 원료는 폐기물이 아닌 일반 화물로 수입할 수 있고, 맞지 않으면 통관이 막힙니다.":"中国自2024年11月15日起对再生铜、再生铝原料执行新的进口要求。符合标准的原料不属于固体废物，可按普通货物进口；不符合的则无法通关。",
+"다른 종류의 원료나 이물질이 섞이면 안 됩니다.":"不得混入其他种类的原料或夹杂物。",
+"품목 분류와 HS 코드가 서류와 실물에서 같아야 합니다.":"品名归类和HS编码须单货一致。",
+"기준에 못 미치면 반송될 수 있고, 그 비용은 대개 보낸 쪽에 돌아옵니다.":"不达标的可能被退运，费用通常由发货方承担。",
+"그래서 중국 바이어는 선적 전에 물건 상태를 확인하고 싶어 합니다. 선적 전 검수 입회는 이 확인을 한국 현장에서 대신하는 일입니다.":"因此中国买方希望在装运前确认货物状况。装运前监装，就是在韩国现场替买方完成这项确认。",
+"근거: 중국 생태환경부 등 공고 2024년 제23호(2024. 11. 15. 시행).":"依据：生态环境部等部门公告2024年第23号（2024年11月15日施行）。",
+"중국 회사가 보내 준 영업집조(营业执照) 사본은 출발점입니다. 사본만 믿지 말고 중국의 기업 공시 시스템에서 같은 내용이 나오는지 대조해야 합니다.":"对方发来的营业执照复印件只是起点。不能只看复印件，还要到国家企业信用信息公示系统核对内容是否一致。",
+"통일사회신용코드":"统一社会信用代码","18자리가 공시 정보와 같은지":"（18位）是否与公示信息一致",
+"법정대표자":"法定代表人","가 계약서에 서명하는 사람과 어떤 관계인지":"与合同签字人是什么关系",
+"등록자본":"注册资本","과 설립일이 거래 규모에 비해 어색하지 않은지":"和成立日期与交易规模是否相称",
+"경영범위":"经营范围","에 재생금속 가공이나 수입이 들어 있는지":"是否包含再生金属加工或进口",
+"등기 상태":"登记状态","가 정상 영업 중인지":"是否为存续（在营）",
+"다섯 가지가 모두 맞아도 실제 수입 주체가 다른 회사인 경우가 있습니다. 통관을 어느 회사 이름으로 하는지는 따로 물어야 합니다.":"即使五项都没问题，实际进口主体也可能是另一家公司。以哪家公司的名义报关，需要另行确认。",
+"홈 › 문의":"首页 › 联系我们",
+"상대 회사 이름과 걱정되는 점을 알려 주시면, 확인할 수 있는 범위와 금액을 서면으로 답해 드립니다.":"请告诉我们对方公司名称和您担心的问题，我们将以书面答复可核实的范围和费用。",
+"회사명":"公司名称","담당자":"联系人","연락처":"联系方式","필요한 서비스":"所需服务","아직 모르겠음":"尚未确定",
+"확인할 상대 회사":"需核实的对方公司","거래 상황과 걱정되는 점":"交易情况与担心的问题","문의 내용 복사":"复制咨询内容",
+"시안 단계라 전송은 아직 연결되지 않았습니다. 복사해서 전화나 메신저로 보내 주세요.":"网站尚在试行阶段，暂未开通在线提交。请复制后通过电话或微信发送给我们。",
+"전화 또는 이메일":"电话或邮箱","중국어 회사명 그대로 적어 주세요":"请填写公司全称","품목, 대략의 물량, 지금까지 받은 서류, 걱정되는 점":"品类、大致数量、已收到的资料、担心的问题",
+"바로 연락하기":"直接联系","전화":"电话","이메일":"邮箱","시간":"工作时间","평일 09:00 ~ 18:00":"工作日 09:00 ~ 18:00",
+"첫 1건(거래처 확인)은 비용을 받지 않습니다. 영업집조 사본이나 명함 사진이 있으면 함께 보내 주세요.":"首单（企业核查）免费。如有营业执照复印件或名片照片，请一并发送。",
+"보내기 전에 한 번만 물어보세요":"交易之前，先问一问","확인할 수 있는 범위를 먼저 답해 드립니다.":"我们会先答复可核实的范围。",
+"한국과 중국 사이 금속 스크랩 거래의 상대, 서류, 물건을 제3자로서 확인합니다.":"以独立第三方的身份，核实韩中金属废料贸易中的对方、单据和货物。",
+"회사":"公司",
+"· 대표 (확정 전) · 사업자등록번호 (확정 전) · 주소 (확정 전)":" · 代表人（待定）· 营业登记号（待定）· 地址（待定）",
+"본 서비스는 법률, 관세, 세무 자문이 아닙니다.":"本服务不构成法律、关务或税务意见。",
+"연락처와 걱정되는 점 가운데 하나는 적어 주세요.":"请至少填写联系方式或担心的问题。",
+"문의 내용을 복사했습니다. 전화나 메신저로 보내 주세요. 아직 전송되지는 않았습니다.":"已复制咨询内容，请通过电话或微信发送。内容尚未提交。",
+"복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.":"复制失败，请手动选择并复制。",
+"12개 항목 대조":"12项核对","근거 화면 첨부":"附查询截图","다루는 품목":"主要品类","알루미늄 6063 압출 스크랩":"6063铝型材废料","UBC 폐캔":"UBC 废铝罐","구리 Millberry":"光亮铜 Millberry","황동 Honey":"黄铜 Honey","ADC12 합금괴":"ADC12 合金锭","국경 양쪽에서, 볼 수 없는 쪽을 대신 봅니다":"在国境两边，替您看您看不到的那一边","한국 수출업체":"韩国出口商","중국 바이어가 믿을 만한지 알고 싶을 때":"想知道中国买方是否可靠时","처음 연락 온 바이어가 등록된 회사인지 확인":"核实初次联系的买方是否为登记在册的公司","가격과 감량 조건을 중국어로 직접 확인":"用中文直接确认价格和扣重条件","수출 신고에 필요한 바이어 서류를 받아 계약서와 대조":"收集出口申报所需的买方资料，并与合同核对","중국 바이어":"中国买方","한국에서 실리는 물건을 직접 볼 수 없을 때":"无法亲眼看到在韩国装运的货物时","선적 현장 입회와 사진, 영상 기록":"装运现场见证，拍照、录像留存","컨테이너 번호, 봉인 번호, 계근 수치 기록":"记录箱号、封号和过磅数据","한국 판매자와의 소통을 중국어로 지원":"用中文协助您与韩国卖方沟通","확인 없이 진행할 때 생기는 일":"不做核实，常见的问题","실체 없는 상대":"对方并不存在","연락처와 명함은 있지만 등록 정보가 다른 회사인 경우":"有联系方式和名片，登记信息却对不上","서류와 실물의 차이":"单货不符","품목명이나 HS 코드가 서류마다 달라 통관에서 막히는 경우":"品名或HS编码在各单据中不一致，导致无法通关","혼입과 반송":"混杂与退运","다른 원료가 섞여 도착지에서 되돌아오는 경우":"混入其他原料，到港后被退运","말의 오해":"沟通误解","감량과 수분 조건을 서로 다르게 이해한 경우":"双方对扣重和含水率条件理解不同","거래 단계마다 필요한 확인이 다릅니다":"交易的每个阶段，需要核实的内容不同","한 번의 거래는 다섯 단계를 거칩니다. 단계마다 생기는 문제와 저희가 하는 일을 정리했습니다.":"一笔交易要经过五个阶段。我们整理了各阶段常见的问题和我们能做的事。","상대 찾기":"寻找对象","생기는 문제":"常见问题","하는 일":"我们的工作","실체가 없거나 이름만 빌린 회사":"空壳公司或借用他人名义的公司","조건 협의":"条件磋商","품질과 감량 조건의 오해":"对质量和扣重条件的误解","계약과 선금":"签约与预付款","계약서와 서류의 품목, 수량 불일치":"合同与单据的品名、数量不一致","서류 대조":"单据核对","선적":"装运","약속과 다른 물건, 혼입":"货不对板、混杂","도착과 잔금":"到港与尾款","중량과 품질 클레임":"重量和质量索赔","입회 기록을 근거로 제공":"提供监装记录作为依据","거래처 확인 보고서의 12개 항목":"企业核查报告的12个项目","받은 서류를 중국의 기업 공시 정보와 하나씩 맞춰 보고, 전화로 다시 확인합니다.":"将收到的资料与企业公示信息逐项核对，并通过电话再次确认。","영업집조 사본의 진위":"营业执照真伪","설립일과 영업 기간":"成立日期与营业期限","경영이상 명단 등재 여부":"是否列入经营异常名录","행정처벌 기록":"行政处罚记录","등록 주소와 실제 사업장":"注册地址与实际经营地","대표 번호 통화":"总机通话核实","실제 수입 주체":"实际进口主体",
+};
+let LANG = "ko";
+const orig = new WeakMap();
+const keyOf = s => s.replace(/\s+/g, " ").trim();
+window.tr = s => (LANG === "zh" && ZH[s] !== undefined) ? ZH[s] : s;
+window.applyLang = () => {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("script,style,.draft,.langs,[lang='zh']") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n; (n = w.nextNode());) {
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    const o = orig.get(n), k = keyOf(o);
+    if (LANG === "zh" && k && ZH[k] !== undefined) { const m = o.match(/^(\s*)[\s\S]*?(\s*)$/); n.nodeValue = m[1] + ZH[k] + m[2]; }
+    else n.nodeValue = o;
+  }
+  document.querySelectorAll("[placeholder]").forEach(el => { el.dataset.ph ??= el.placeholder; el.placeholder = window.tr(el.dataset.ph); });
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "ko";
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+};
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { LANG = b.dataset.lang; window.applyLang(); }));
+window.applyLang();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
