@@ -76,6 +76,24 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .note { margin: 56px 0 0; padding: 20px 24px; border-radius: 14px; background: #FFF4D6; font-size: 14.5px; color: #5C4A12; }
 footer { padding: 28px 0 48px; font-size: 13px; color: var(--muted); }
 @media (max-width: 860px) { .sh, .three, .money, .week { grid-template-columns: minmax(0, 1fr); } .sh { gap: 8px; } .road { grid-template-columns: minmax(0, 1fr); gap: 24px; } .road::before { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; } .ms { padding-left: 36px; } .ms::before { position: absolute; left: 0; top: 2px; margin: 0; } .fr { grid-template-columns: minmax(0, 1fr); gap: 4px; } section { padding-top: 48px; } }
+.sub { font-size: 1.15rem; margin: 40px 0 14px; } .sub:first-of-type { margin-top: 0; } .sub small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ways > div { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.ways > div.dim { border-style: dashed; background: var(--soft); }
+.ways b { display: block; font-size: 14px; color: var(--accent); } .ways .amt { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0 8px; }
+.ways p { font-size: 14.5px; color: var(--muted); } .ways ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.5fr); gap: 8px; align-items: stretch; }
+.split .ar { align-self: center; color: var(--muted); font-size: 20px; }
+.st { border-radius: 14px; background: var(--soft); padding: 16px 18px; } .st span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+.st b { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .st i { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.st.out { background: #fff; box-shadow: 0 0 0 1px var(--line) inset; } .st.out b { color: var(--muted); }
+.st.two { background: none; padding: 0; display: grid; gap: 8px; } .st.two > div { border-radius: 14px; background: var(--navy); padding: 14px 18px; } .st.two > div:last-child { background: var(--accent); }
+.st.two span, .st.two i { color: rgba(255,255,255,.8); } .st.two b { color: #fff; }
+.fine { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+.calc td, .calc th { white-space: nowrap; } .calc th { font-size: 14px; color: var(--ink); } .calc td:first-child { font-weight: 600; white-space: normal; }
+.calc .hl { background: #FFF4EF; } .calc tr.sum td { font-weight: 800; font-size: 1.05rem; border-bottom: 2px solid var(--navy); }
+.calc { min-width: 760px; }
+@media (max-width: 860px) { .ways, .split { grid-template-columns: minmax(0, 1fr); } .split .ar { transform: rotate(90deg); justify-self: center; } }
 </style>
 </head>
 <body>
@@ -119,24 +137,56 @@ footer { padding: 28px 0 48px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section>
-  <div class="sh"><div><span class="num">05</span><h2>얼마를 버는가</h2></div><p>단가는 시작 가격이고 아직 고객에게 확인받지 않았습니다. 세 가지 경우로 월 매출을 그려 봤습니다.</p></div>
-  <div class="money">
-    <table>
-      <tbody><tr><th>서비스</th><th class="r">단가</th></tr>
-      <tr><td>거래처 확인</td><td class="r">20만 원 / 건</td></tr>
-      <tr><td>선적 전 검수 입회</td><td class="r">25만 원 / 회 + 실비</td></tr>
-      <tr><td>중국어 교섭</td><td class="r">30만 원 / 건</td></tr>
-      <tr><td>월 정액 (4회 포함)</td><td class="r">100만 원 / 월</td></tr>
-      <tr><td>중개 수수료 (기회가 있을 때)</td><td class="r">거래액의 1% 가정</td></tr>
-    </tbody></table>
-    <div class="scen">
-      <div class="sc"><div class="hd"><b>느리게 갈 때</b><span>월 80만 원</span></div><div class="track"><i style="width:16%"></i></div><p>건별 4건. 월 정액 고객 없음.</p></div>
-      <div class="sc"><div class="hd"><b>계획대로 갈 때</b><span>월 250만 원</span></div><div class="track"><i style="width:50%"></i></div><p>건별 6건(평균 25만 원)과 월 정액 1곳.</p></div>
-      <div class="sc goal"><div class="hd"><b>12개월 목표</b><span>월 500만 원</span></div><div class="track"><i style="width:100%"></i></div><p>건별 8건과 월 정액 3곳. 가능성은 15% 안팎으로 봅니다.</p></div>
-    </div>
-  </div>
-</section>
+  <div class="sh"><div><span class="num">05</span><h2>얼마를 버는가</h2></div><p>돈이 어디서 들어오고, 한 건의 돈이 어떻게 나뉘고, 한 달에 몇 건을 해야 얼마가 되는지 순서대로 적었습니다.</p></div>
 
+  <h3 class="sub">① 돈이 들어오는 길은 세 가지입니다</h3>
+  <div class="ways">
+    <div><b>건별 요금</b><span class="amt">20만~30만 원</span><p>고객이 확인 한 건을 맡길 때마다 냅니다. 보고서를 보낸 뒤 세금계산서를 발행하고 받습니다.</p><ul><li>거래처 확인 20만 원</li><li>선적 전 검수 입회 25만 원 + 교통비 실비</li><li>중국어 교섭 30만 원</li></ul></div>
+    <div><b>월 정액</b><span class="amt">월 100만 원</span><p>자주 맡기는 고객이 매달 냅니다. 확인 4회가 들어 있어 건당 25만 원꼴입니다. 우리에게는 매달 정해진 매출이 됩니다.</p><ul><li>매달 초 세금계산서 발행</li><li>4회를 넘으면 건별 요금 추가</li></ul></div>
+    <div class="dim"><b>중개 수수료</b><span class="amt">거래액의 1%</span><p>우리가 연결한 거래가 성사될 때만 받습니다. 컨테이너 1대에 58만~86만 원으로 추정했습니다. 언제 생길지 몰라 아래 계산에는 넣지 않았습니다.</p><ul><li>계획 매출에서 제외</li></ul></div>
+  </div>
+
+  <h3 class="sub">② 한 건의 돈은 이렇게 나뉩니다 <small>거래처 확인 1건, 20만 원 기준</small></h3>
+  <div class="split">
+    <div class="st"><span>고객이 보내는 돈</span><b>220,000원</b><i>요금 20만 원 + 부가세 2만 원</i></div>
+    <div class="ar">→</div>
+    <div class="st out"><span>부가세</span><b>−20,000원</b><i>잠시 맡았다가 세무서에 냅니다</i></div>
+    <div class="ar">→</div>
+    <div class="st"><span>우리 매출</span><b>200,000원</b><i>이 돈을 둘이 나눕니다</i></div>
+    <div class="ar">→</div>
+    <div class="st two"><div><span>본인 몫</span><b>100,000원</b><i>사업 소득, 5월에 종합소득세</i></div><div><span>공동 창업자 몫</span><b>100,000원</b><i>3.3%(3,300원)를 떼고 96,700원 송금</i></div></div>
+  </div>
+  <p class="fine">절반씩 나누는 것은 계산을 위한 가정입니다. 실제 비율은 두 사람이 약정서에서 정합니다. 떼어 둔 3,300원은 본인이 다음 달 10일까지 세무서에 대신 냅니다. 부가세 10%는 일반과세자 기준입니다.</p>
+
+  <h3 class="sub">③ 한 달에 몇 건을 하면 얼마가 되는가</h3>
+  <div class="scroll"><table class="calc">
+    <tr><th></th><th>느리게 갈 때</th><th>계획대로 갈 때</th><th class="hl">12개월 목표</th></tr>
+    <tr><td>건별 확인</td><td>4건 × 20만 = <b>80만</b></td><td>6건 × 25만 = <b>150만</b></td><td class="hl">8건 × 25만 = <b>200만</b></td></tr>
+    <tr><td>월 정액 고객</td><td>0곳 = <b>0</b></td><td>1곳 × 100만 = <b>100만</b></td><td class="hl">3곳 × 100만 = <b>300만</b></td></tr>
+    <tr class="sum"><td>월 매출</td><td>80만 원</td><td>250만 원</td><td class="hl">500만 원</td></tr>
+    <tr><td>고정 비용 (통신, 조회 도구 등)</td><td>−10만</td><td>−10만</td><td class="hl">−10만</td></tr>
+    <tr><td>나눌 돈</td><td>70만</td><td>240만</td><td class="hl">490만</td></tr>
+    <tr class="sum"><td>한 사람 몫 (절반, 세금 전)</td><td>35만 원</td><td>120만 원</td><td class="hl">245만 원</td></tr>
+    <tr><td>한 달에 하는 확인 횟수</td><td>4회 (주 1회)</td><td>10회 (주 2~3회)</td><td class="hl">20회 (주 5회)</td></tr>
+    <tr><td>필요한 고객 수</td><td>가끔 맡기는 곳 2~3곳</td><td>정액 1곳 + 건별 3~4곳</td><td class="hl">정액 3곳 + 건별 4~5곳</td></tr>
+  </table></div>
+  <p class="fine">고정 비용 10만 원은 가정입니다. 현장에 가는 교통비는 고객이 실비로 내므로 비용에 넣지 않았습니다. 월 정액 고객의 확인 횟수는 1곳당 4회로 셌습니다.</p>
+
+  <h3 class="sub">④ 이 구조에서 기억할 세 가지</h3>
+  <div class="three">
+    <div><b>원가</b><h3>돈이 아니라 시간이 듭니다</h3><p>물건을 사지 않으므로 재고와 선금이 없습니다. 매출의 대부분이 두 사람 몫으로 남지만, 일한 횟수만큼만 법니다.</p></div>
+    <div><b>안정성</b><h3>월 정액이 핵심입니다</h3><p>건별 요금만으로는 매달 새로 영업해야 합니다. 월 500만 원 가운데 300만 원이 정액 고객 3곳에서 나옵니다.</p></div>
+    <div><b>한계</b><h3>두 사람으로는 월 20회 안팎</h3><p>그 이상은 사람을 늘리거나 단가를 올려야 합니다. 그 전까지는 본업과 함께 할 수 있는 양입니다.</p></div>
+  </div>
+
+  <h3 class="sub">아직 정하지 않은 것</h3>
+  <table>
+    <tr><th style="width:30%">항목</th><th>지금 상태</th><th style="width:22%">누가 정하나</th></tr>
+    <tr><td>두 사람이 나누는 비율</td><td>위 계산은 절반으로 가정. 맡은 일의 양에 따라 나누는 방법도 있음</td><td>두 사람</td></tr>
+    <tr><td>단가</td><td>시작 가격. 고객에게 물어본 적 없음</td><td>첫 통화 10건 뒤</td></tr>
+    <tr><td>부가세와 3.3% 지급 방식</td><td>일반적인 기준으로 적음. 본인 사업자의 과세 유형에 따라 달라짐</td><td>세무사</td></tr>
+  </table>
+</section>
 <section>
   <div class="sh"><div><span class="num">06</span><h2>단계별 일정</h2></div><p>단계마다 다음으로 넘어가는 기준을 정해 두었습니다. 기준에 못 미치면 방향을 다시 봅니다.</p></div>
   <div class="road">
